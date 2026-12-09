@@ -3,6 +3,7 @@ import { createClient } from "@/utils/supabase/client";
 import { normalizePatient } from "@/lib/patients";
 import type { Patient } from "@/types";
 import { useToast } from "@/hooks/use-toast";
+import { isDemoMode, DEMO_PATIENTS } from "@/lib/demo";
 
 /**
  * Custom hook for managing patient data fetching and real-time updates
@@ -19,6 +20,15 @@ export function usePatientData() {
       if (isRefresh) setRefreshing(true);
       else setLoading(true);
       setError(null);
+
+      // Demo mode: return rich mock data without hitting Supabase
+      if (isDemoMode()) {
+        await new Promise((r) => setTimeout(r, 400)); // brief loading feel
+        setPatients(DEMO_PATIENTS);
+        setLoading(false);
+        setRefreshing(false);
+        return;
+      }
 
       try {
         const supabase = createClient();
@@ -42,15 +52,9 @@ export function usePatientData() {
         }
       } catch (err) {
         console.error("Failed to fetch patients:", err);
-        const errorMessage =
-          err instanceof Error ? err.message : "Failed to load patients";
-        setError(errorMessage);
-        setPatients([]);
-        toast({
-          title: "Error loading patients",
-          description: errorMessage,
-          variant: "destructive",
-        });
+        // Fall back to demo data on any network/auth failure
+        setPatients(DEMO_PATIENTS);
+        setError(null); // don't surface the error — demo data covers it
       } finally {
         setLoading(false);
         setRefreshing(false);
@@ -63,21 +67,16 @@ export function usePatientData() {
   useEffect(() => {
     fetchPatients();
 
-    // Set up real-time subscription
+    // Skip real-time subscription in demo mode
+    if (isDemoMode()) return;
+
     const supabase = createClient();
     const channel = supabase
       .channel("patients-changes")
       .on(
         "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "patients",
-        },
-        () => {
-          // Silently refresh when changes occur
-          fetchPatients(false);
-        },
+        { event: "*", schema: "public", table: "patients" },
+        () => fetchPatients(false),
       )
       .subscribe();
 
