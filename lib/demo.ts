@@ -1,0 +1,238 @@
+/**
+ * Demo-mode helpers.
+ *
+ * When NEXT_PUBLIC_SUPABASE_URL is absent or still set to the placeholder
+ * value, the app runs in demo mode: all data hooks return rich mock data
+ * instead of hitting the database, so the full UI is usable without any
+ * real Supabase project.
+ */
+
+import type { Patient } from "@/types";
+
+const PLACEHOLDER_URL = "https://placeholder.supabase.co";
+
+export function isDemoMode(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  return !url || url === PLACEHOLDER_URL;
+}
+
+// ─── Rich demo patient set ────────────────────────────────────────────────────
+
+const NOW = new Date().toISOString();
+
+function daysAgo(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return d.toISOString();
+}
+
+function weeksFromNow(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + n * 7);
+  return d.toISOString().split("T")[0];
+}
+
+export const DEMO_PATIENTS: Patient[] = [
+  {
+    id: "demo-1",
+    phone_number: "+212600000001",
+    full_name: "Fatima Zahra El Fassi",
+    name: "Fatima Zahra El Fassi",
+    due_date: weeksFromNow(6),
+    gestational_week: 34,
+    risk_level: "critical",
+    language: "darija",
+    medical_history: { notes: "History of preeclampsia in previous pregnancy" },
+    created_at: daysAgo(45),
+    date_of_birth: "1992-04-10",
+    national_id: "BK123456",
+    location_address: "Casablanca, Ain Chock",
+    trimester: 3,
+    blood_type: "O+",
+    previous_pregnancies: 1,
+    current_medications: "Aspirin 75mg",
+    allergies: null,
+    emergency_contact_name: "Hassan El Fassi",
+    emergency_contact_relation: "Husband",
+    emergency_contact_phone: "+212600000002",
+    preferred_checkup_time: "09:00:00",
+    has_smartphone: true,
+  },
+  {
+    id: "demo-2",
+    phone_number: "+212600000003",
+    full_name: "Khadija Benali",
+    name: "Khadija Benali",
+    due_date: weeksFromNow(10),
+    gestational_week: 30,
+    risk_level: "high",
+    language: "darija",
+    medical_history: { notes: "Gestational diabetes diagnosed week 24" },
+    created_at: daysAgo(60),
+    date_of_birth: "1988-11-22",
+    national_id: "CB987654",
+    location_address: "Rabat, Agdal",
+    trimester: 3,
+    blood_type: "A+",
+    previous_pregnancies: 2,
+    current_medications: "Metformin 500mg",
+    allergies: "Penicillin",
+    emergency_contact_name: "Youssef Benali",
+    emergency_contact_relation: "Husband",
+    emergency_contact_phone: "+212600000004",
+    preferred_checkup_time: "14:00:00",
+    has_smartphone: true,
+  },
+  {
+    id: "demo-3",
+    phone_number: "+212600000005",
+    full_name: "Aicha Moussaoui",
+    name: "Aicha Moussaoui",
+    due_date: weeksFromNow(16),
+    gestational_week: 24,
+    risk_level: "high",
+    language: "fr",
+    medical_history: null,
+    created_at: daysAgo(30),
+    date_of_birth: "1996-07-05",
+    national_id: "JA456789",
+    location_address: "Marrakech, Guéliz",
+    trimester: 2,
+    blood_type: "B+",
+    previous_pregnancies: 0,
+    current_medications: null,
+    allergies: null,
+    emergency_contact_name: "Zineb Moussaoui",
+    emergency_contact_relation: "Mother",
+    emergency_contact_phone: "+212600000006",
+    preferred_checkup_time: "09:00:00",
+    has_smartphone: false,
+  },
+  {
+    id: "demo-4",
+    phone_number: "+212600000007",
+    full_name: "Souad Tahiri",
+    name: "Souad Tahiri",
+    due_date: weeksFromNow(22),
+    gestational_week: 18,
+    risk_level: "medium",
+    language: "darija",
+    medical_history: { notes: "Iron-deficiency anaemia" },
+    created_at: daysAgo(20),
+    date_of_birth: "1994-02-14",
+    national_id: "MK321654",
+    location_address: "Fès, Médina",
+    trimester: 2,
+    blood_type: "AB+",
+    previous_pregnancies: 1,
+    current_medications: "Iron supplements",
+    allergies: null,
+    emergency_contact_name: "Omar Tahiri",
+    emergency_contact_relation: "Husband",
+    emergency_contact_phone: "+212600000008",
+    preferred_checkup_time: "17:30:00",
+    has_smartphone: true,
+  },
+  {
+    id: "demo-5",
+    phone_number: "+212600000009",
+    full_name: "Nadia Chaoui",
+    name: "Nadia Chaoui",
+    due_date: weeksFromNow(28),
+    gestational_week: 12,
+    risk_level: "low",
+    language: "darija",
+    medical_history: null,
+    created_at: daysAgo(10),
+    date_of_birth: "1999-09-30",
+    national_id: "AD789012",
+    location_address: "Agadir, Hay Mohammadi",
+    trimester: 1,
+    blood_type: "O-",
+    previous_pregnancies: 0,
+    current_medications: "Folic acid",
+    allergies: null,
+    emergency_contact_name: "Rachid Chaoui",
+    emergency_contact_relation: "Husband",
+    emergency_contact_phone: "+212600000010",
+    preferred_checkup_time: "09:00:00",
+    has_smartphone: true,
+  },
+  {
+    id: "demo-6",
+    phone_number: "+212600000011",
+    full_name: "Latifa Idrissi",
+    name: "Latifa Idrissi",
+    due_date: weeksFromNow(4),
+    gestational_week: 36,
+    risk_level: "critical",
+    language: "ar",
+    medical_history: { notes: "Twin pregnancy, cervical incompetence history" },
+    created_at: daysAgo(80),
+    date_of_birth: "1990-06-18",
+    national_id: "RB654321",
+    location_address: "Tétouan, Centre",
+    trimester: 3,
+    blood_type: "A-",
+    previous_pregnancies: 3,
+    current_medications: "Progesterone, Aspirin",
+    allergies: "Sulfa drugs",
+    emergency_contact_name: "Mustapha Idrissi",
+    emergency_contact_relation: "Husband",
+    emergency_contact_phone: "+212600000012",
+    preferred_checkup_time: "14:00:00",
+    has_smartphone: true,
+  },
+  {
+    id: "demo-7",
+    phone_number: "+212600000013",
+    full_name: "Zineb Alaoui",
+    name: "Zineb Alaoui",
+    due_date: weeksFromNow(20),
+    gestational_week: 20,
+    risk_level: "low",
+    language: "darija",
+    medical_history: null,
+    created_at: daysAgo(5),
+    date_of_birth: "2000-12-01",
+    national_id: "CB111222",
+    location_address: "Meknès, Hamria",
+    trimester: 2,
+    blood_type: "B-",
+    previous_pregnancies: 0,
+    current_medications: "Folic acid, Vitamin D",
+    allergies: null,
+    emergency_contact_name: "Sara Alaoui",
+    emergency_contact_relation: "Sister",
+    emergency_contact_phone: "+212600000014",
+    preferred_checkup_time: "09:00:00",
+    has_smartphone: true,
+  },
+  {
+    id: "demo-8",
+    phone_number: "+212600000015",
+    full_name: "Houda Berrada",
+    name: "Houda Berrada",
+    due_date: weeksFromNow(14),
+    gestational_week: 26,
+    risk_level: "medium",
+    language: "fr",
+    medical_history: { notes: "Hypothyroidism, well-controlled" },
+    created_at: daysAgo(40),
+    date_of_birth: "1993-03-25",
+    national_id: "MK333444",
+    location_address: "Casablanca, Maârif",
+    trimester: 2,
+    blood_type: "O+",
+    previous_pregnancies: 1,
+    current_medications: "Levothyroxine 50mcg",
+    allergies: null,
+    emergency_contact_name: "Karim Berrada",
+    emergency_contact_relation: "Husband",
+    emergency_contact_phone: "+212600000016",
+    preferred_checkup_time: "14:00:00",
+    has_smartphone: true,
+  },
+];
+
+export const DEMO_UPDATED_AT = NOW;

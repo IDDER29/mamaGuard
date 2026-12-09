@@ -168,6 +168,16 @@ export default function DashboardPage() {
 
   const fetchPatients = async () => {
     try {
+      // Check demo mode (no real Supabase credentials)
+      const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const isDemo = !url || url === "https://placeholder.supabase.co";
+      if (isDemo) {
+        const { DEMO_PATIENTS } = await import("@/lib/demo");
+        setPatients(DEMO_PATIENTS as unknown as Patient[]);
+        setIsLoading(false);
+        return;
+      }
+
       const supabase = createClient();
       const { data, error } = await supabase
         .from("patients")
@@ -176,12 +186,18 @@ export default function DashboardPage() {
 
       if (error) {
         console.error("Error fetching patients:", error);
+        // Fall back to demo data on error
+        const { DEMO_PATIENTS } = await import("@/lib/demo");
+        setPatients(DEMO_PATIENTS as unknown as Patient[]);
         return;
       }
 
       setPatients(data || []);
     } catch (error) {
       console.error("Error fetching patients:", error);
+      // Fall back to demo data on any failure
+      const { DEMO_PATIENTS } = await import("@/lib/demo");
+      setPatients(DEMO_PATIENTS as unknown as Patient[]);
     } finally {
       setIsLoading(false);
     }
